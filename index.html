@@ -95,13 +95,28 @@ h2 span{background:var(--sky);-webkit-background-clip:text;background-clip:text;
 .kc:nth-child(3n+2) span{background:color-mix(in srgb,var(--s3) 13%,transparent);border-color:color-mix(in srgb,var(--s3) 32%,transparent)}
 .kc:nth-child(3n) span{background:color-mix(in srgb,var(--s1) 14%,transparent);border-color:color-mix(in srgb,var(--s1) 34%,transparent)}
 
-/* story */
-.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.sc{background:var(--surface);border:2px solid var(--line);border-radius:30px;padding:28px}
+/* story — more personal, recruiter-friendly narrative */
+.story{display:grid;grid-template-columns:1.15fr .95fr .95fr;gap:18px;align-items:stretch}
+.sc{background:var(--surface);border:2px solid var(--line);border-radius:30px;padding:28px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.sc:hover{transform:translateY(-5px);box-shadow:0 22px 38px -28px var(--s3)}
 .sc:nth-child(2){background:var(--sky);color:#fff;border-color:transparent}
-.sc h3{font-size:1.7rem;margin-bottom:16px}
-.sc .it{margin-bottom:16px}.sc .it:last-child{margin-bottom:0}
-.sc small{display:block;opacity:.8}
+.sc h3{font-size:clamp(1.45rem,2.3vw,1.8rem);margin:10px 0 16px;line-height:1.15}
+.sc .it{margin-bottom:18px}.sc .it:last-child{margin-bottom:0}
+.sc small{display:block;opacity:.78;margin-top:5px;line-height:1.55}
+.sc .eyebrow{font-size:12px;letter-spacing:.09em;font-weight:800;color:var(--s2)}
+.sc:nth-child(2) .eyebrow{color:#fff;opacity:.85}
+.sc .story-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--s2) 13%,transparent);font-size:20px;margin:14px 0 4px}
+.sc:nth-child(2) .story-icon{background:color-mix(in srgb,#fff 20%,transparent)}
+.sc .timeline{border-left:2px solid color-mix(in srgb,var(--s2) 35%,transparent);padding-left:15px;margin-top:18px}
+.sc .timeline-item{position:relative;margin-bottom:18px}
+.sc .timeline-item:last-child{margin-bottom:0}
+.sc .timeline-item::before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 4px var(--bg)}
+.sc:nth-child(2) .timeline{border-color:color-mix(in srgb,#fff 45%,transparent)}
+.sc:nth-child(2) .timeline-item::before{background:#fff;box-shadow:0 0 0 4px #FF3D7F}
+.sc .closing{font-weight:700;color:var(--s2);margin-top:18px}
+.sc:nth-child(2) .closing{color:#fff}
+@media(max-width:900px){.story{grid-template-columns:1fr 1fr}.story .sc:first-child{grid-column:1/-1}}
+@media(max-width:600px){.story{grid-template-columns:1fr}.story .sc:first-child{grid-column:auto}}
 
 .contact{margin:110px 0 0;border-radius:44px;background:var(--sky);color:#fff;text-align:center;padding:84px 24px;position:relative;overflow:hidden}
 .contact h2{color:#fff;max-width:11ch;margin:0 auto 16px;font-size:clamp(2.8rem,8vw,6rem)}
@@ -232,24 +247,39 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 0 40px}
 </section>
 
 <section id="story">
-  <h2 class="rv">More about <span>me</span></h2>
-  <p class="sub rv">Where I study, where I lead, and what I make for fun.</p>
+  <p class="rv" style="font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--s2);margin:0 0 12px">A LITTLE PERSONALITY · MY STORY</p>
+  <h2 class="rv">The person behind <span>the projects.</span></h2>
+  <p class="sub rv">Not just what I build, but what I've learned, the people I've worked with, and the things that keep me curious.</p>
   <div class="story">
     <div class="sc rv" style="--d:0">
-      <h3>Education</h3>
-      <div class="it"><b>Master of Computer Applications</b><small>Goa Business School, Goa University · 2025 to 2027 · pursuing</small></div>
-      <div class="it"><b>BSc Computer Science · CGPA 9.45 / 10</b><small>Dhempe College of Arts and Science · 2022 to 2025</small></div>
+      <div class="eyebrow">01 / THE FOUNDATION</div>
+      <div class="story-icon" aria-hidden="true">✦</div>
+      <h3>Curiosity brought me into tech.</h3>
+      <p style="margin:0;color:var(--muted)">My Computer Science journey grew into an interest in building, experimenting and solving problems.</p>
+      <div class="timeline">
+        <div class="timeline-item"><b>Master of Computer Applications</b><small>Goa Business School, Goa University · 2025–2027 · Pursuing</small></div>
+        <div class="timeline-item"><b>BSc Computer Science · 9.45/10</b><small>Dhempe College of Arts and Science · 2022–2025</small></div>
+      </div>
     </div>
     <div class="sc rv" style="--d:1">
-      <h3>Leadership</h3>
-      <div class="it"><b>9th International Conference on ICT for Sustainable Development</b><small>Coordinated participants and event operations · 2024</small></div>
-      <div class="it"><b>Aquamoga Triathlon, Goa</b><small>Event coordination and logistics · 2025</small></div>
+      <div class="eyebrow">02 / PEOPLE & TEAMWORK</div>
+      <div class="story-icon" aria-hidden="true">♡</div>
+      <h3>Growing beyond code.</h3>
+      <p style="margin:0;opacity:.9">Working with people at events taught me to communicate, collaborate, adapt and take responsibility beyond my technical work.</p>
+      <div class="timeline">
+        <div class="timeline-item"><b>9th International Conference on ICT for Sustainable Development</b><small>Participant coordination & event operations · 2024</small></div>
+        <div class="timeline-item"><b>Aquamoga Triathlon, Goa</b><small>Event coordination & logistics · 2025</small></div>
+      </div>
     </div>
     <div class="sc rv" style="--d:2">
-      <h3>Off the clock</h3>
-      <div class="it">Drawing and sketching, gardening, video editing, and art and crafts.</div>
+      <div class="eyebrow">03 / WHEN I'M NOT CODING</div>
+      <div class="story-icon" aria-hidden="true">✿</div>
+      <h3>A creative side.</h3>
+      <p style="margin:0;color:var(--muted)">Sketching, gardening, video editing and art & craft are some of the things I enjoy outside tech.</p>
+      <p class="closing">Draw · Grow · Create ♡</p>
     </div>
   </div>
+  <p class="rv" style="text-align:center;margin:28px auto 0;max-width:55ch;color:var(--muted);font-weight:700">I enjoy learning, creating and finding ways to make ideas real. <span style="color:var(--s2)">♡</span></p>
 </section>
 
 <div class="contact rv" id="contact">
